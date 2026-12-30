@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gnome Watch, an iPhone game of noticing</title>
+<meta name="description" content="The gnomes in your yard only move when your eyes are shut. Tap to blink, then find what changed.">
+<meta property="og:title" content="Gnome Watch">
+<meta property="og:description" content="The gnomes in your yard only move when you blink.">
+<meta property="og:image" content="https://downeydigital.org/gnome-watch/img/yard-1.jpg">
+<meta property="og:url" content="https://downeydigital.org/gnome-watch/">
+<link rel="canonical" href="https://downeydigital.org/gnome-watch/">
+<link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top"><a href="./"><img src="img/icon.png" alt="" width="40" height="40">Gnome Watch</a></header>
+<main>
+<section class="wrap hero">
+  <div>
+    <h1>They only move when you blink.</h1>
+    <p>Gnome Watch is an iPhone game about noticing. Look at your yard, blink, then tap whatever changed.</p>
+    <a class="go" href="mailto:connor@downeydigital.org?subject=Gnome%20Watch%20test">Ask to join the test</a>
+    <p class="soon">In testing now. Coming to the App Store.</p>
+  </div>
+  <div class="yard" id="yard">
+    <div class="pic">
+      <img src="img/yard-1.jpg" width="722" height="660" alt="Three garden gnomes and a plastic flamingo on a lawn at night">
+      <img src="img/yard-2.jpg" width="722" height="660" alt="The same lawn a moment later, with two of the gnomes in new places">
+      <i class="u"></i><i class="d"></i>
+    </div>
+    <button id="blink" type="button"><svg viewBox="0 0 150 92" aria-hidden="true"><defs><clipPath id="ec"><path d="M6 50Q75-22 144 50Q75 108 6 50Z"/></clipPath></defs><path d="M6 50Q75-22 144 50Q75 108 6 50Z" fill="#fffaf0"/><g clip-path="url(#ec)"><circle cx="75" cy="46" r="27" fill="#1f8f6a"/><circle cx="75" cy="46" r="13" fill="#17163a"/><circle cx="85" cy="36" r="6" fill="#fff"/><path class="lid" d="M0-20H150V50Q75 112 0 50Z" fill="#e0a072"/></g><path d="M6 50Q75-22 144 50Q75 108 6 50Z" fill="none" stroke="#fff3d8" stroke-width="5" stroke-linejoin="round"/></svg><span id="say" aria-live="polite">Get a good look, then tap to blink.</span></button>
+  </div>
+</section>
+<section class="lit"><div class="wrap">
+  <h2>A hundred nights of watching</h2>
+  <div class="shots">
+    <figure><img src="img/night.jpg" width="725" height="1568" loading="lazy" alt="Night 1-1 in the game, asking What changed?"><figcaption><b>Find what changed</b>It starts with one gnome that moved. Later there is snow, a night camera and a storm.</figcaption></figure>
+    <figure><img src="img/perfect.jpg" width="725" height="1568" loading="lazy" alt="The end of a perfect night, with three new gnomes in the collection"><figcaption><b>Collect the gnomes</b>Catch one in the act and it joins your collection.</figcaption></figure>
+    <figure><img src="img/tonight.jpg" width="725" height="1568" loading="lazy" alt="The home screen, with tonight's yard ready to play"><figcaption><b>One shared yard a night</b>Everybody gets the same yard and one try. Best score wins, then fastest time.</figcaption></figure>
+  </div>
+</div></section>
+<section class="wrap facts">
+  <h2>Good to know</h2>
+  <ul>
+    <li><b>Works offline.</b> You only need a signal for leaderboards and purchases.</li>
+    <li><b>No ads and no account.</b> Your progress stays on your phone.</li>
+    <li><b>Optional packs.</b> The gnomes come with the game. You can buy others, like kittens and penguins, to take their place.</li>
+    <li><b>iPhone only.</b> It needs iOS 16 or later.</li>
+  </ul>
+</section>
+</main>
+<footer class="wrap"><nav><a href="privacy/">Privacy policy</a><a href="mailto:connor@downeydigital.org?subject=Gnome%20Watch">Get help</a><a href="/">Downey Digital LLC</a></nav></footer>
+<script>
+(() => {
+  const yard = document.getElementById('yard'), say = document.getElementById('say');
+  let busy = false;
+  document.getElementById('blink').onclick = () => {
+    if (busy) return;
+    busy = true;
+    yard.classList.add('shut');
+    setTimeout(() => {
+      yard.classList.toggle('b');
+      yard.classList.remove('shut');
+      say.textContent = 'Two of them moved. Blink again to check.';
+      busy = false;
+    }, 700);
+  };
+})();
+</script>
+</body>
+</html>
